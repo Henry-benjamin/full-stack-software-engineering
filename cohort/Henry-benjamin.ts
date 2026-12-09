@@ -9,17 +9,20 @@ const myProfile: CohortMember = {
   name: "Henry Benjamin",
   location: "Kenya",
   goals: [
-    "become a full stack web development",
-    "I want to master VA and customer services as my soft skills",
+    "become a full-stack web developer",
+    "develop strong virtual assistant and customer service skills",
   ],
   githubUrl: "https://github.com/Henry-benjamin",
 };
 
-function introduceMember(member: CohortMember): string {
+function introduce(member: CohortMember): string {
   const goalsText = member.goals.join(" and ");
-  const githubText = member.githubUrl ? `(${member.githubUrl})` : " ";
 
-  return `Hi, I'm ${member.name} from ${member.location} and my Github link is: ${githubText}, and my Goals are to ${goalsText}`;
+  const githubText = member.githubUrl
+    ? `; my GitHub profile is ${member.githubUrl}`
+    : "";
+
+  return `Hi, I'm ${member.name} from ${member.location}, and my goals are to ${goalsText}${githubText}.`;
 }
 
-console.log(introduceMember(myProfile));
+console.log(introduce(myProfile));
